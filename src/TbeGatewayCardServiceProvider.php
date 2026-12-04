@@ -16,11 +16,13 @@ use TelegramBotEssentials\GatewayCard\Listeners\CloseCardAttemptOnInvoiceSettled
 use TelegramBotEssentials\GatewayCard\Services\SmsParsers\BankSmsParserFactory;
 use TelegramBotEssentials\GatewayCard\Support\CardSettingValues;
 use TelegramBotEssentials\GatewayCard\Telegram\CallbackQueries\Admin\ManageCardPaymentQuery;
+use TelegramBotEssentials\GatewayCard\Telegram\CallbackQueries\Admin\SmsForwarderQuery;
 use TelegramBotEssentials\GatewayCard\Telegram\CallbackQueries\Member\CardPaymentQuery;
 use TelegramBotEssentials\GatewayCard\Telegram\Features\Member\CardPaymentFeature;
 use TelegramBotEssentials\GatewayCard\Telegram\StateAnswers\Admin\ManageCardPaymentAnswer;
 use TelegramBotEssentials\GatewayCard\Telegram\StateAnswers\Member\CardPaymentAnswer;
 use TelegramBotEssentials\GatewayCard\Web\GatewayCardManagePlugin;
+use TelegramBotEssentials\Settings\DTOs\MenuButton;
 use TelegramBotEssentials\Settings\DTOs\Setting;
 use TelegramBotEssentials\Settings\Enums\SettingType;
 
@@ -53,6 +55,7 @@ class TbeGatewayCardServiceProvider extends ServiceProvider
 
         callbackQueryBus()->addCallbackQueries([
             ManageCardPaymentQuery::class,
+            SmsForwarderQuery::class,
             CardPaymentQuery::class,
         ]);
 
@@ -155,6 +158,12 @@ class TbeGatewayCardServiceProvider extends ServiceProvider
                 // settings right now.
                 'url' => route('gateway-card.sms', ['bot' => wHook()->bot()->unique_id]),
             ]),
+        ));
+
+        settings()->addMenuButton(new MenuButton(
+            directory: 'billing.gateways.card',
+            label: fn () => __('tbe-gateway-card::settings.forwarder.button'),
+            callbackData: fn () => encodeCallback('SMS_FORWARDER', 'send'),
         ));
 
         settings()->addSetting(new Setting(
