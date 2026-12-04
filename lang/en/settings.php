@@ -40,6 +40,13 @@ return [
         'transactions_chat_id' => 'The chat ID must be a number, like 123456789 or -1001234567890. Usernames are not accepted.',
     ],
 
+    'forwarder' => [
+        'button' => '📲 Set up SMS forwarder',
+        'no_bank' => 'Choose the SMS auto-verify bank first.',
+        'app' => "1. Install this app on the phone that receives the bank SMS, and allow it to read SMS.\nDownload page: :url",
+        'config' => "2. In the app, use Import and pick this file.\n\nKeep it private: it contains your webhook secret. If you change the secret, get a new file and import it again.",
+    ],
+
     'alerts' => [
         'sms_no_bank' => "A bank SMS reached the card gateway, but no bank is chosen for SMS auto-verify, so card payments are not being confirmed automatically.\nPick the bank in the card gateway settings.",
         'sms_currency' => 'A bank SMS reached the card gateway, but the billing currency is :currency. SMS auto-verify only works with IRR or IRT, so card payments are not being confirmed automatically.',
