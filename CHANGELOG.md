@@ -6,6 +6,8 @@ stabilizes at 1.0 a `0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+## [0.1.29] - 2026-12-04
+
 ### Added
 
 - A "Set up SMS forwarder" button in the card settings sends the SMS Forwarder app (2.4.0, with its download link) and a ready-to-import config. Needs settings 0.0.35.
