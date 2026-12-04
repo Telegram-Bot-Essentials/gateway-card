@@ -33,4 +33,14 @@ class BluBankParser implements BankSmsParser
 
         return str_replace(',', '', $matches[1]);
     }
+
+    public function senderPattern(): string
+    {
+        return '^\+?(0098|98)?(9999987641|90000258)$';
+    }
+
+    public function textFilter(): string
+    {
+        return '(?s)(?=.*بلو)(?=.*واریز)';
+    }
 }
