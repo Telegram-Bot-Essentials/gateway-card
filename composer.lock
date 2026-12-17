@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "32c2cd06014b8e566385786408a5f6f0",
+    "content-hash": "966ed4ca28b02ebeefac9a2cfc2b1a8b",
     "packages": [
         {
             "name": "brick/math",
@@ -6109,16 +6109,16 @@
         },
         {
             "name": "telegram-bot-essentials/billing",
-            "version": "v0.0.54",
+            "version": "v0.0.55",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Telegram-Bot-Essentials/billing.git",
-                "reference": "15d120f312f8e027e22e72089bed6c44ec57aabe"
+                "reference": "e8e92ab3922eb6267d12e977e08b20898f9d026c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Telegram-Bot-Essentials/billing/zipball/15d120f312f8e027e22e72089bed6c44ec57aabe",
-                "reference": "15d120f312f8e027e22e72089bed6c44ec57aabe",
+                "url": "https://api.github.com/repos/Telegram-Bot-Essentials/billing/zipball/e8e92ab3922eb6267d12e977e08b20898f9d026c",
+                "reference": "e8e92ab3922eb6267d12e977e08b20898f9d026c",
                 "shasum": ""
             },
             "require": {
@@ -6172,9 +6172,9 @@
             "description": "Invoices, payments and a pluggable gateway registry for telegram-bot-essentials/essence",
             "support": {
                 "issues": "https://github.com/Telegram-Bot-Essentials/billing/issues",
-                "source": "https://github.com/Telegram-Bot-Essentials/billing/tree/v0.0.54"
+                "source": "https://github.com/Telegram-Bot-Essentials/billing/tree/v0.0.55"
             },
-            "time": "2026-11-11T13:19:26+00:00"
+            "time": "2026-12-17T11:13:36+00:00"
         },
         {
             "name": "telegram-bot-essentials/essence",
