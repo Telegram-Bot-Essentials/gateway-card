@@ -6,6 +6,17 @@ stabilizes at 1.0 a `0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+### Fixed
+
+- A receipt sent after the overdue job failed its invoice is reviewed like one
+  on time: the card payment opens again, a reviewer's Accept or the bank SMS
+  settles it, and settling it pays the failed invoice. Before, the member was
+  told the payment would be reviewed, and Accept answered that it was already
+  handled.
+- An invoice whose receipt waits for review is no longer failed after a day.
+- A parked bank SMS is kept when it could not settle the payment the receipt
+  was sent for. It was deleted unused.
+
 ## [0.1.29] - 2026-12-04
 
 ### Added
