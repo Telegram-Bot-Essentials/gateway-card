@@ -116,12 +116,15 @@ class CardSmsMatcher
             return;
         }
 
+        // Kept unless it settled this payment: a reviewer may still need it.
         $sms = $candidates->first();
-        $this->autoAccept($toCardAttempt, $sms->amount);
-        $sms->delete();
+        if ($this->autoAccept($toCardAttempt, $sms->amount)) {
+            $sms->delete();
+        }
     }
 
-    private function autoAccept(ToCardAttempt $toCardAttempt, string $amount): void
+    /** True when the SMS settled the payment; false when it was already handled. */
+    private function autoAccept(ToCardAttempt $toCardAttempt, string $amount): bool
     {
         $invoice = $toCardAttempt->invoice;
 
@@ -165,7 +168,7 @@ class CardSmsMatcher
         });
 
         if (! $accepted) {
-            return;
+            return false;
         }
 
         $toCardAttempt->refresh();
@@ -179,6 +182,8 @@ class CardSmsMatcher
             'attempt_id' => $toCardAttempt->getKey(),
             'amount' => $amount,
         ]);
+
+        return true;
     }
 
     private function reportUnmatched(string $amount, int $candidateCount): void
