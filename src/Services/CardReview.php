@@ -19,7 +19,7 @@ class CardReview
     /** Waiting for a reviewer: proof sent, not yet accepted, rejected or closed. */
     public function isPending(ToCardAttempt $attempt): bool
     {
-        return $attempt->status === null && $attempt->received_at !== null;
+        return $attempt->awaitsReview();
     }
 
     /** False when someone already handled it. */
