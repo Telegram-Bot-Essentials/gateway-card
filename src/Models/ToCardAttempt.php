@@ -57,6 +57,36 @@ class ToCardAttempt extends PaymentAttempt
         $this->save();
     }
 
+    /** The member sent their receipt, and no reviewer or bank SMS has settled it yet. */
+    public function awaitsReview(): bool
+    {
+        return $this->status === null && $this->received_at !== null;
+    }
+
+    /**
+     * Takes a receipt for an invoice that failed while the member still had
+     * the card number: the overdue job fails it after a day and closes this
+     * attempt with it, but a transfer can come later. The attempt opens
+     * again, so a reviewer or the bank SMS settles it like one on time, and
+     * settling it pays the failed invoice. True when it was reopened.
+     */
+    public function reopenForLateReceipt(): bool
+    {
+        if ($this->status !== self::STATUS_CANCELLED || $this->invoice?->getAttribute('status') !== 'failed') {
+            return false;
+        }
+
+        $this->status = null;
+        $this->save();
+
+        tbeLog('gateway-card')->info('Card payment #{attempt_id} reopened: its receipt came after invoice #{invoice_id} failed', [
+            'attempt_id' => $this->getKey(),
+            'invoice_id' => $this->invoice->getKey(),
+        ]);
+
+        return true;
+    }
+
     protected function attemptSucceedHook(): void
     {
         $this->creditExtraAmountToWallet();
