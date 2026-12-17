@@ -46,6 +46,8 @@ class CardPaymentAnswer extends StateAnswer
             return;
         }
 
+        $invoice->paymentAttempt->reopenForLateReceipt();
+
         $this->storePaymentInformation($invoice);
 
         $invoice->paymentAttempt->received_at = now();
