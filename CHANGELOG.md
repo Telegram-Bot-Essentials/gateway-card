@@ -6,6 +6,8 @@ stabilizes at 1.0 a `0.x` bump may carry breaking changes.
 
 ## [Unreleased]
 
+## [0.1.30] - 2026-12-17
+
 ### Fixed
 
 - A receipt sent after the overdue job failed its invoice is reviewed like one
